@@ -1,0 +1,9 @@
+﻿ID,Purpose,Zone,Owner,Impact,Data status
+WEB-01,"Embedded admin UI: Merchants configure bundles inside the Shopify admin (App Bridge, iframe)",Merchant and shopper browsers,Frontend developer,High: merchants can't manage bundles,Confirmed in code
+THM-01,Theme app extension: Bundle widget on product pages; loads prices through the app proxy,Merchant and shopper browsers,Frontend developer,Medium: widget hidden; checkout still works,Confirmed in code
+API-01,"App API: Verifies session tokens, serves the admin UI and calls the Admin API",App backend,Backend developer,High: the whole app is unavailable,Confirmed in code
+WHK-01,"Webhook receiver: Handles orders, app/uninstalled and compliance webhooks",App backend,To be confirmed,High: uninstall and privacy requests go unprocessed,To be confirmed (missing from architecture notes)
+JOB-01,Background worker: Syncs opted-in customer emails to the email provider every hour,App backend,To be confirmed,Medium: sync stops; the store keeps working,To be confirmed (no runbook)
+DB-01,"Database: Shop records, offline and refresh tokens, bundle settings, customer emails",App backend,Backend developer,High: a leak exposes store access and customer data,Confirmed in code
+SHP-01,"Shopify Admin API: GraphQL Admin API for products, orders and bundle metafields",External services,Shopify (platform),High: the app can't read or update store data,Confirmed in Shopify docs
+EXT-01,Email provider: Third-party service that receives opted-in customer emails,External services,Product owner (vendor contract),Low: sync paused; data stays in DB-01,Confirmed in vendor docs

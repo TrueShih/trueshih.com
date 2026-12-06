@@ -1,0 +1,7 @@
+﻿ID,Purpose,Zone,Owner,Impact,Data status
+PLC-01,Controller: Sequences the conveyor and sorting mechanisms,Line control zone,Maintenance technician,High: the whole sorting line stops,Confirmed in documents
+HMI-01,"HMI: Operators start and stop the line, set parameters and acknowledge alarms",Line control zone,Line operator,High: no local operation or alarm acknowledgment,Confirmed in documents
+DRV-01,Drive: Drives the motor of the new conveyor,Line control zone,To be confirmed,Medium: the new conveyor stops; effect up- and downstream to be confirmed,To be confirmed (not registered after installation)
+ENG-01,Engineering workstation: Edits and backs up controller programs,Plant monitoring zone,Maintenance technician,Low: no program changes; current operation unaffected,Confirmed in documents
+MON-01,Monitoring host: Central view of status and alarms,Plant monitoring zone,Plant manager,Low: central view lost; HMI-01 still works locally,Confirmed in documents
+GW-01,Maintenance gateway: Connection point for vendor remote maintenance,Vendor maintenance entry,To be confirmed,"Medium: remote maintenance stops; if access isn't revoked, the outside connection stays open",To be confirmed (not in handover documents)
