@@ -1,0 +1,26 @@
+﻿seq,step,order,topic,webhook_id,order_updated_at,http_status,outcome,note
+1,1 New orders,#1001,orders/create,wh-5000001001-create,2026-12-18T08:01:00Z,200,applied_inserted,first delivery
+2,1 New orders,#1002,orders/create,wh-5000001002-create,2026-12-18T08:03:00Z,200,applied_inserted,first delivery
+3,1 New orders,#1003,orders/create,wh-5000001003-create,2026-12-18T08:07:00Z,200,applied_inserted,first delivery
+4,1 New orders,#1004,orders/create,wh-5000001004-create,2026-12-18T08:12:00Z,200,applied_inserted,first delivery
+5,1 New orders,#1005,orders/create,wh-5000001005-create,2026-12-18T08:15:00Z,200,applied_inserted,first delivery
+6,1 New orders,#1006,orders/create,wh-5000001006-create,2026-12-18T08:21:00Z,200,applied_inserted,first delivery
+7,1 New orders,#1007,orders/create,wh-5000001007-create,2026-12-18T08:26:00Z,,not_delivered,never delivered (simulated outage)
+8,1 New orders,#1008,orders/create,wh-5000001008-create,2026-12-18T08:33:00Z,200,applied_inserted,first delivery
+9,1 New orders,#1009,orders/create,wh-5000001009-create,2026-12-18T08:41:00Z,,not_delivered,never delivered (simulated outage)
+10,1 New orders,#1010,orders/create,wh-5000001010-create,2026-12-18T08:48:00Z,200,applied_inserted,first delivery
+11,2 Shopify retry,#1003,orders/create,wh-5000001003-create,2026-12-18T08:07:00Z,200,duplicate_delivery,same delivery retried
+12,3 Same version again,#1006,orders/updated,wh-5000001006-upd-a,2026-12-18T08:21:00Z,200,same_version,update with no newer data
+13,4 Out of order,#1002,orders/updated,wh-5000001002-upd-b,2026-12-18T09:40:00Z,200,applied_updated,newest update arrives first
+14,4 Out of order,#1002,orders/updated,wh-5000001002-upd-a,2026-12-18T09:10:00Z,200,stale_version,older update arrives late
+15,5 Dropped update,#1005,orders/updated,wh-5000001005-upd-a,2026-12-18T10:02:00Z,,not_delivered,cancellation never delivered (simulated outage)
+16,6 Forged request,#1010,orders/create,wh-forged-0001,2026-12-18T08:48:00Z,401,bad_signature,signed with the wrong secret
+17,7 Batch re-run,#1001,orders/create,wh-5000001001-create,2026-12-18T08:01:00Z,200,duplicate_delivery,whole first batch sent again
+18,7 Batch re-run,#1002,orders/create,wh-5000001002-create,2026-12-18T08:03:00Z,200,duplicate_delivery,whole first batch sent again
+19,7 Batch re-run,#1003,orders/create,wh-5000001003-create,2026-12-18T08:07:00Z,200,duplicate_delivery,whole first batch sent again
+20,7 Batch re-run,#1004,orders/create,wh-5000001004-create,2026-12-18T08:12:00Z,200,duplicate_delivery,whole first batch sent again
+21,7 Batch re-run,#1005,orders/create,wh-5000001005-create,2026-12-18T08:15:00Z,200,duplicate_delivery,whole first batch sent again
+22,7 Batch re-run,#1006,orders/create,wh-5000001006-create,2026-12-18T08:21:00Z,200,duplicate_delivery,whole first batch sent again
+23,7 Batch re-run,#1008,orders/create,wh-5000001008-create,2026-12-18T08:33:00Z,200,duplicate_delivery,whole first batch sent again
+24,7 Batch re-run,#1010,orders/create,wh-5000001010-create,2026-12-18T08:48:00Z,200,duplicate_delivery,whole first batch sent again
+25,8 Manual import,#T-9001,,,2026-12-18T09:00:00Z,,direct_insert,test order added by an old manual import

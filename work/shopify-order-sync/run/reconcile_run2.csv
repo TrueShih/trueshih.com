@@ -1,0 +1,2 @@
+﻿order,shopify_id,reason_code,detail,action,result
+#T-9001,9000009001,NOT_IN_SHOPIFY,in the database but not returned by Shopify for this window,flag for review,left unchanged

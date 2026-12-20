@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-20T09:15:49Z",
+  "files": {
+    "orders_final.csv": "6e424da79cc18f52afac6495f33a4ea1626a3b03d7eccb2b9a0e2abb96606c7a",
+    "reconcile_run1.csv": "0dd71d86ce1d5a70c9dec2ce50b7d63c77c2863d08e85bb60614f802a61f3597",
+    "reconcile_run2.csv": "6df84eaeb73d0996f930fc9d7bfdff98706c0d39c44c93a6b586839eeb375a6b",
+    "report.html": "bbc298027482bddfc70a02a37bb8f439ff785b3dfa662f9bce80b6f8fde689b6",
+    "summary.json": "acfc3959cf20dd58534a6a47469a25213206500931e28857e183d6b77069c71e",
+    "test_results.txt": "657dddcbe756717cbf111d5b65508dd1e195c282b58034c5080016a3e34d9517",
+    "webhook_log.csv": "9efa7cd4ac627571bd0daa01808c1fe0fe57c58d2e64bc61afe813081ac9e6f1"
+  }
+}

@@ -1,0 +1,5 @@
+﻿order,shopify_id,reason_code,detail,action,result
+#1005,5000001005,OUTDATED_IN_DB,"database financial_status=paid, total_price=60.00, cancelled_at=none -> Shopify financial_status=refunded, total_price=0.00, cancelled_at=2026-12-18T10:02:00+00:00",update from Admin API,updated
+#1007,5000001007,MISSING_IN_DB,Shopify updated_at 2026-12-18T08:26:00+00:00,backfill from Admin API,inserted
+#1009,5000001009,MISSING_IN_DB,Shopify updated_at 2026-12-18T08:41:00+00:00,backfill from Admin API,inserted
+#T-9001,9000009001,NOT_IN_SHOPIFY,in the database but not returned by Shopify for this window,flag for review,left unchanged

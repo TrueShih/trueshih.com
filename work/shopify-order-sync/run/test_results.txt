@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /Users/ray/Documents/ChatGPT/Freelancer program/demos/shopify-order-sync/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ray/Documents/ChatGPT/Freelancer program/demos/shopify-order-sync
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 30 items
+
+tests/test_admin_client.py::test_pagination_collects_every_page PASSED   [  3%]
+tests/test_admin_client.py::test_window_filter_excludes_older_orders PASSED [  6%]
+tests/test_admin_client.py::test_graphql_node_is_parsed_into_the_minimal_order PASSED [ 10%]
+tests/test_admin_client.py::test_live_transport_sends_token_to_the_versioned_endpoint PASSED [ 13%]
+tests/test_admin_client.py::test_live_transport_retries_when_throttled PASSED [ 16%]
+tests/test_admin_client.py::test_live_transport_raises_on_graphql_errors_and_http_errors PASSED [ 20%]
+tests/test_admin_client.py::test_shop_domain_must_be_myshopify PASSED    [ 23%]
+tests/test_demo_end_to_end.py::test_demo_run_reaches_a_clean_state_and_writes_a_verifiable_folder PASSED [ 26%]
+tests/test_demo_end_to_end.py::test_verify_catches_a_changed_or_missing_file PASSED [ 30%]
+tests/test_hmac.py::test_valid_signature_passes PASSED                   [ 33%]
+tests/test_hmac.py::test_tampered_body_fails PASSED                      [ 36%]
+tests/test_hmac.py::test_wrong_secret_fails PASSED                       [ 40%]
+tests/test_hmac.py::test_missing_header_or_secret_fails PASSED           [ 43%]
+tests/test_receiver.py::test_new_order_is_saved PASSED                   [ 46%]
+tests/test_receiver.py::test_retried_delivery_keeps_one_row PASSED       [ 50%]
+tests/test_receiver.py::test_header_names_are_case_insensitive PASSED    [ 53%]
+tests/test_receiver.py::test_same_version_from_another_delivery_changes_nothing PASSED [ 56%]
+tests/test_receiver.py::test_late_older_update_does_not_overwrite_newer PASSED [ 60%]
+tests/test_receiver.py::test_newer_update_is_applied PASSED              [ 63%]
+tests/test_receiver.py::test_bad_signature_is_rejected_and_nothing_stored PASSED [ 66%]
+tests/test_receiver.py::test_customer_data_is_not_stored PASSED          [ 70%]
+tests/test_receiver.py::test_malformed_payload_returns_400_and_is_not_marked_seen PASSED [ 73%]
+tests/test_receiver.py::test_other_topics_are_ignored PASSED             [ 76%]
+tests/test_reconcile.py::test_missing_order_is_backfilled PASSED         [ 80%]
+tests/test_reconcile.py::test_outdated_order_is_updated PASSED           [ 83%]
+tests/test_reconcile.py::test_database_only_order_is_flagged_not_deleted PASSED [ 86%]
+tests/test_reconcile.py::test_same_version_with_different_values_needs_a_person PASSED [ 90%]
+tests/test_reconcile.py::test_second_run_changes_nothing PASSED          [ 93%]
+tests/test_reconcile.py::test_dry_run_reports_but_changes_nothing PASSED [ 96%]
+tests/test_reconcile.py::test_items_are_recorded_in_the_database PASSED  [100%]
+
+============================== 30 passed in 1.81s ==============================
