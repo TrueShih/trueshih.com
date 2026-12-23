@@ -1,0 +1,7 @@
+level,reference,reason,difference,action
+order,#4109,NO_PAYMENT,-42.50,Check the payment reference and settlement window before contacting the buyer.
+order,#4110,CHARGE_GAP,-5.00,Check for a second capture or a split payment on another gateway.
+order,#4111,REFUND_GAP,5.00,Verify the refund receipt and posting date before issuing any refund.
+order,#4112,BOTH_GAPS,0.00,"Review the original capture and refund separately, even when the net agrees."
+payment,P999,NO_ORDER,42.50,Trace this payment reference to a store or a different export window.
+payout,PO-02,DEPOSIT_GAP,-3.25,Check the payout breakdown for adjustments and verify the bank entry.

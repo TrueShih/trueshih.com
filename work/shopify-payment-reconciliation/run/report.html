@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order and payment reconciliation | Coffee equipment shop · Sample report</title>
+<style>
+:root{--ink:#152f2b;--green:#0e614e;--quiet:#475f59;--line:#cddbd3;--paper:#fff;--sea:#103d35;--mint:#abebce;--amber:#f7cd82;--rust:#953c26}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f2f5f1;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:36px 24px 52px}
+a{color:var(--green);text-underline-offset:4px}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #208468;outline-offset:3px}
+h1,h2,p,ul,dl,dd{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.5vw,3.55rem);max-width:840px;margin:26px 0 12px}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+small,.tag,.ref,.amount,th,dt{font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+small,.tag,dt{letter-spacing:.07em;text-transform:uppercase}
+.top,.heading,.links{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{border-bottom:1px solid #9fb1a7;padding-bottom:14px;color:var(--green)}
+.tag{background:#f9e8c4;color:#624410;padding:5px 10px;border:1px solid #d7b678}
+p{color:var(--quiet);max-width:78ch}
+.score{background:var(--sea);color:white;margin:24px 0 0;padding:26px 28px}
+.score dl{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px}
+.score dl div,.bridge div{display:flex;flex-direction:column;justify-content:space-between}
+.score dt{color:#c4e3d8}
+.score dd{font-size:clamp(1.75rem,3.7vw,2.55rem);font-weight:670;letter-spacing:-.035em;line-height:1.15;margin:6px 0 0}
+.score div:nth-child(3) dd,.score div:nth-child(4) dd{color:var(--amber)}
+.score p{border-top:1px solid #4c7167;padding-top:16px;margin-top:20px;color:#eef9f3;max-width:100%}
+.score a{color:var(--mint)}
+section+section,footer{margin-top:34px}
+.heading{margin-bottom:10px}
+.panel{background:var(--paper);border:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0 10px}
+[hidden]{display:none!important}
+button{font:inherit;font-size:.9rem;background:transparent;color:var(--ink);min-height:42px;padding:7px 14px;border:1px solid #a6b9ae;border-radius:3px}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:118px 1fr 114px;align-items:start;gap:16px;padding:19px 22px}
+li+li{border-top:1px solid var(--line)}
+.ref{display:grid;color:var(--quiet)}
+.ref strong,.amount{font-size:1.04rem;color:var(--ink)}
+.amount{text-align:right;color:var(--rust)}
+li p{font-size:.925rem;margin-top:4px}
+li b{display:block;margin-bottom:3px}
+.note{margin-top:12px;font-size:.9rem}
+.bridge{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 12px}
+.bridge div{background:white;padding:15px 18px}
+.bridge div:last-child{background:#def0e6;color:var(--green)}
+.bridge dd{font-size:1.45rem;font-weight:650;margin-top:5px}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:white}
+table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
+th,td{text-align:right;padding:12px 14px;border-bottom:1px solid #e3ebe6}
+th:first-child,td:last-child,th:last-child{text-align:left}
+thead th{background:#e5ede8}
+tbody th{position:sticky;left:0;background:white}
+tbody tr:hover>*{background:#f1f7f2}
+.good{color:var(--green)}.alert{color:var(--rust)}
+details{margin-top:16px}
+summary{padding:15px 19px;font-weight:650;color:var(--green)}
+details .scroll{border:0}
+footer{border-top:1px solid #a6b9ae;padding-top:16px}
+.links{justify-content:flex-start;font-size:.92rem;row-gap:8px;margin-top:10px}
+@media(max-width:800px){.score dl,.bridge{grid-template-columns:1fr 1fr}.score{padding:20px}li{grid-template-columns:92px 1fr 85px;gap:10px;padding:16px}}
+@media(max-width:600px){main{padding:20px 14px 35px}.top{gap:8px}.score dl{gap:16px 8px}.score dd{font-size:1.65rem}dt,small,.tag{font-size:11px}li{grid-template-columns:1fr auto}.ref{display:flex;gap:10px;align-items:center}li>div:nth-child(2){grid-row:2;grid-column:1/-1}.amount{grid-column:2;grid-row:1}.bridge div{padding:12px}button{padding:8px 10px}.tabs{gap:7px}.scroll{font-size:.86rem}}
+@media print{@page{margin:12mm}body{background:white;font-size:10pt}main{max-width:none;padding:0}.tabs,.links,.heading a{display:none}li[hidden]{display:grid!important}li{padding:9px;break-inside:avoid}.score,.score dt,.score p,.score a,.score dd{color:black!important;background:white}.score{border:1px solid;padding:16px}.score dl,.bridge{grid-template-columns:repeat(4,1fr)}.score dd{font-size:18pt}h1{font-size:24pt}.scroll{overflow:visible}th,td{padding:5px;font-size:8pt}section,details{break-inside:avoid}.queue{break-inside:auto}}
+@media screen and (max-width:500px){.tabs:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><small>Ray / Merchant operations &nbsp; · &nbsp; 02</small><span class="tag">Fictional data · USD</span></div>
+<h1>Order &amp; payment reconciliation</h1>
+<p>Sample statement for a coffee equipment shop. Three offline CSV files cover Shopify-style orders, processor transactions and bank deposits. All amounts are in US dollars.</p>
+</header>
+<section class="score" aria-label="Statement totals">
+<dl>
+<div><dt>Orders after refunds</dt><dd>$755.00</dd></div>
+<div><dt>Payments after refunds</dt><dd>$755.00</dd></div>
+<div><dt>Items to review</dt><dd>6</dd></div>
+<div><dt>Bank difference</dt><dd>−$3.25</dd></div>
+</dl>
+<p>The totals agree before fees. A closer look finds <a href="#review">4 orders and 1 unlinked payment</a> to review. A separate <a href="#bank">bank check</a> finds a short deposit.</p>
+</section>
+<section id="review" class="queue">
+<div class="heading"><h2>What needs a second look?</h2><a href="exceptions.csv" download>Download review list ↓</a></div>
+<p>Compare charges and refunds separately. Order #4112 shows how two differences can cancel out.</p>
+<div class="tabs" role="group" aria-label="Filter review list" hidden>
+<button type="button" data-filter="all" aria-pressed="true">All (6)</button>
+<button type="button" data-filter="order" aria-pressed="false">Orders (4)</button>
+<button type="button" data-filter="payment" aria-pressed="false">Payments (1)</button>
+<button type="button" data-filter="payout" aria-pressed="false">Payouts (1)</button>
+</div>
+<ul class="panel" id="items"><li data-level="order">
+          <div class="ref"><small>order</small><strong>#4109</strong></div>
+          <div><b>No successful payment found</b><div>Charge $42.50 in orders, $0.00 in payments.</div>
+          <p>Check the payment reference and settlement window before contacting the buyer.</p></div>
+          <strong class="amount">−$42.50</strong>
+        </li>
+<li data-level="order">
+          <div class="ref"><small>order</small><strong>#4110</strong></div>
+          <div><b>Charge mismatch</b><div>Charge $95.00 in orders, $90.00 in payments.</div>
+          <p>Check for a second capture or a split payment on another gateway.</p></div>
+          <strong class="amount">−$5.00</strong>
+        </li>
+<li data-level="order">
+          <div class="ref"><small>order</small><strong>#4111</strong></div>
+          <div><b>Refund missing</b><div>Refund $5.00 in orders, $0.00 in payments.</div>
+          <p>Verify the refund receipt and posting date before issuing any refund.</p></div>
+          <strong class="amount">$5.00</strong>
+        </li>
+<li data-level="order">
+          <div class="ref"><small>order</small><strong>#4112</strong></div>
+          <div><b>Charge and refund differ</b><div>Charge $100.00 in orders, $90.00 in payments. Refund $20.00 in orders, $10.00 in payments.</div>
+          <p>Review the original capture and refund separately, even when the net agrees.</p></div>
+          <strong class="amount">$0.00</strong>
+        </li>
+<li data-level="payment">
+          <div class="ref"><small>payment</small><strong>P999</strong></div>
+          <div><b>Unlinked payment</b><div>No order lists this reference. A matching amount alone cannot identify the buyer.</div>
+          <p>Trace this payment reference to a store or a different export window.</p></div>
+          <strong class="amount">$42.50</strong>
+        </li>
+<li data-level="payout">
+          <div class="ref"><small>payout</small><strong>PO-02</strong></div>
+          <div><b>Bank deposit differs</b><div>$397.40 expected, $394.15 deposited.</div>
+          <p>Check the payout breakdown for adjustments and verify the bank entry.</p></div>
+          <strong class="amount">−$3.25</strong>
+        </li></ul>
+<p class="note">Each figure on the right is a net difference. A minus means less was recorded than expected. Order and bank checks look at different stages of the same money. Never add these differences together.</p>
+</section>
+<section id="bank">
+<div class="heading"><h2>From payments to deposits</h2><a href="payout_checks.csv" download>Payout checks ↓</a></div>
+<p>Successful charges less refunds include payments still waiting for transfer. Deduct fees once, then set aside the amount still due from the processor.</p>
+<dl class="bridge">
+<div><dt>After refunds</dt><dd>$755.00</dd></div>
+<div><dt>Less fees</dt><dd>−$24.35</dd></div>
+<div><dt>Less awaiting payout</dt><dd>−$58.20</dd></div>
+<div><dt>Expected in bank</dt><dd>$672.45</dd></div>
+</dl>
+<div class="scroll" role="region" aria-label="Payouts compared with bank deposits" tabindex="0"><table aria-label="Payouts compared with bank deposits"><thead><tr><th scope="col">Payout</th><th scope="col">Charges</th><th scope="col">Refunds</th><th scope="col">Fees</th><th scope="col">Expected</th><th scope="col">Deposited</th><th scope="col">Bank gap</th><th scope="col">Review</th></tr></thead><tbody><tr><th scope="row">PO-01</th><td>$331.50</td><td>$46.50</td><td>$9.95</td><td>$275.05</td><td>$275.05</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">PO-02</th><td>$420.00</td><td>$10.00</td><td>$12.60</td><td>$397.40</td><td>$394.15</td><td>−$3.25</td><td class="alert">Bank deposit differs</td></tr></tbody></table></div>
+<p class="note">Bank deposits total <b>$669.20</b>. The difference is deposited minus expected. This report leaves every source entry unchanged.</p>
+</section>
+<section>
+<div class="heading"><h2>Order checks</h2><a href="order_checks.csv" download>Order checks ↓</a></div>
+<p>8 of 12 orders match on both charges and refunds. The run excluded 1 repeated transaction row and 1 failed attempt. An extra item line added no order value.</p>
+<details class="panel"><summary>Show all 12 orders</summary><div class="scroll" role="region" aria-label="All order comparisons" tabindex="0"><table aria-label="All order comparisons"><thead><tr><th scope="col">Order</th><th scope="col">Order total</th><th scope="col">Captured</th><th scope="col">Order refund</th><th scope="col">Refunded</th><th scope="col">Net gap</th><th scope="col">Review</th></tr></thead><tbody><tr><th scope="row">#4101</th><td>$64.90</td><td>$64.90</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4102</th><td>$125.00</td><td>$125.00</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4103</th><td>$84.50</td><td>$84.50</td><td>$14.50</td><td>$14.50</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4104</th><td>$32.00</td><td>$32.00</td><td>$32.00</td><td>$32.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4105</th><td>$25.10</td><td>$25.10</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4106</th><td>$68.00</td><td>$68.00</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4107</th><td>$49.50</td><td>$49.50</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4108</th><td>$60.00</td><td>$60.00</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td class="good">Matched</td></tr><tr><th scope="row">#4109</th><td>$42.50</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td>−$42.50</td><td class="alert">No successful payment found</td></tr><tr><th scope="row">#4110</th><td>$95.00</td><td>$90.00</td><td>$0.00</td><td>$0.00</td><td>−$5.00</td><td class="alert">Charge mismatch</td></tr><tr><th scope="row">#4111</th><td>$80.00</td><td>$80.00</td><td>$5.00</td><td>$0.00</td><td>$5.00</td><td class="alert">Refund missing</td></tr><tr><th scope="row">#4112</th><td>$100.00</td><td>$90.00</td><td>$20.00</td><td>$10.00</td><td>$0.00</td><td class="alert">Charge and refund differ</td></tr></tbody></table></div></details>
+<p class="note">Each payment reference must belong to one order. Each transaction ID counts once. A successful payment awaiting payout counts against the order now and the bank later.</p>
+</section>
+<footer>
+<small>Source files &amp; evidence</small>
+<nav aria-label="Source data and outputs" class="links">
+<a href="orders.csv" download>Orders</a><a href="payments.csv" download>Payments</a><a href="deposits.csv" download>Deposits</a>
+<a href="transaction_links.csv" download>Transaction links</a><a href="summary.json">Summary</a>
+<a href="test_results.txt">Tests</a><a href="manifest.json">File checksums</a>
+</nav>
+<p class="note">This example uses a subset of Shopify order columns and simplified processor and bank formats. No store, payment account or bank was connected. No transfers or refunds were initiated.</p>
+</footer>
+</main>
+<script>
+const tabs = document.querySelector('.tabs');
+const buttons = tabs.querySelectorAll('button');
+const rows = document.querySelectorAll('#items li');
+tabs.hidden = false;
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    for (const other of buttons) other.setAttribute('aria-pressed', String(button === other));
+    for (const row of rows) row.hidden = button.dataset.filter !== 'all' && row.dataset.level !== button.dataset.filter;
+  });
+}
+</script>
+</body></html>

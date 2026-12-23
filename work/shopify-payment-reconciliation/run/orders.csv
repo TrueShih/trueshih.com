@@ -1,0 +1,14 @@
+Name,Financial Status,Currency,Total,Refunded Amount,Payment References,Lineitem name
+#4101,paid,USD,64.90,0.00,P101,Glass dripper
+#4101,,,,,,Paper filters
+#4102,paid,USD,125.00,0.00,P102A + P102B,Hand grinder
+#4103,partially_refunded,USD,84.50,14.50,P103 + R103,Brewing set
+#4104,refunded,USD,32.00,32.00,P104 + R104,Milk pitcher
+#4105,paid,USD,25.10,0.00,P105,Measuring spoon
+#4106,paid,USD,68.00,0.00,F106 + P106,Espresso scale
+#4107,paid,USD,49.50,0.00,P107,Serving carafe
+#4108,paid,USD,60.00,0.00,P108,Travel mug set
+#4109,paid,USD,42.50,0.00,P109,Tamping station
+#4110,paid,USD,95.00,0.00,P110,Gooseneck kettle
+#4111,partially_refunded,USD,80.00,5.00,P111 + R111,Cupping bowls
+#4112,partially_refunded,USD,100.00,20.00,P112 + R112,Pour-over kit

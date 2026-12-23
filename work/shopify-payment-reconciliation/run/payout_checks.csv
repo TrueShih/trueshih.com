@@ -1,0 +1,3 @@
+payout_id,charges,refunds,fees,expected,deposited,difference,result
+PO-01,331.50,46.50,9.95,275.05,275.05,0.00,MATCH
+PO-02,420.00,10.00,12.60,397.40,394.15,-3.25,DEPOSIT_GAP
